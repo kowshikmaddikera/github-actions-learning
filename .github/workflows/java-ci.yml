@@ -39,3 +39,9 @@ jobs:
       - name: Build and run tests
         working-directory: studentmanagement
         run: mvn --batch-mode clean verify
+      
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-management-jar
+          path: target/*.jar
