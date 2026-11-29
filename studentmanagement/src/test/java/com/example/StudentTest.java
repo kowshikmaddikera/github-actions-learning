@@ -23,6 +23,6 @@ class StudentTest {
 
         String result = student.getStudentName();
 
-        assertEquals("Kowshik", result);
+        assertEquals("Kowshik reddy", result);
     }
 }
