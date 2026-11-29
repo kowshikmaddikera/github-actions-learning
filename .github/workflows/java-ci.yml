@@ -1,10 +1,12 @@
 
-name: Java CI Pipeline
+name: Student Management CI
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'studentmanagement/**'
 
   pull_request:
     branches:
@@ -17,8 +19,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and Test Java Application
-
+    name: Build and Test Java
     runs-on: ubuntu-latest
 
     steps:
@@ -31,17 +32,10 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-          cache-dependency-path: studentmanagement/pom.xml
 
       - name: Display Java version
         run: java -version
 
-      - name: Build and run tests
+      - name: Build and test application
         working-directory: studentmanagement
         run: mvn --batch-mode clean verify
-      
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: student-management-jar
-          path: target/*.jar
