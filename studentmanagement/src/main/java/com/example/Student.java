@@ -7,6 +7,6 @@ public class Student {
     }
 
     public String getStudentName() {
-        return "Kowshik reddy";
+        return "Kowshik reddy m";
     }
 }
