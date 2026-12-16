@@ -2,14 +2,12 @@ name: Student Management CI/CD
 
 on:
   push:
-    branches:
-      - main
     paths:
       - 'studentmanagement/**'
 
   pull_request:
-    branches:
-      - main
+    paths:
+      - 'studentmanagement/**'
 
   workflow_dispatch:
     inputs:
@@ -35,7 +33,6 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
-        # Automatically checks out the branch selected in the "Use workflow from" dropdown
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
